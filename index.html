@@ -1,14 +1,233 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QaraqalpaqAI</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>QaraqalpaqAI — AI for Everyone</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #080d18;
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 8%;
+      border-bottom: 1px solid #1d2b40;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: bold;
+      color: #e5bd69;
+      letter-spacing: 1px;
+    }
+
+    select {
+      background: #111c2d;
+      color: white;
+      border: 1px solid #30435c;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    main {
+      max-width: 850px;
+      margin: 100px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 9px 18px;
+      border: 1px solid #8e713c;
+      border-radius: 30px;
+      color: #e5bd69;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(40px, 8vw, 72px);
+      margin-bottom: 20px;
+    }
+
+    h1 span {
+      color: #e5bd69;
+    }
+
+    .description {
+      color: #aab7c9;
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .chat-box {
+      margin: 45px auto 20px;
+      display: flex;
+      gap: 10px;
+      background: #111c2d;
+      padding: 10px;
+      border: 1px solid #30435c;
+      border-radius: 18px;
+      max-width: 650px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      padding: 12px;
+      font-size: 15px;
+    }
+
+    button {
+      background: #d8b15e;
+      color: #101522;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 55px;
+    }
+
+    .feature {
+      background: #111c2d;
+      border: 1px solid #26374e;
+      padding: 25px;
+      border-radius: 18px;
+      text-align: left;
+    }
+
+    .feature h3 {
+      color: #e5bd69;
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      color: #aab7c9;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      color: #718096;
+      padding: 35px 15px;
+      border-top: 1px solid #1d2b40;
+      margin-top: 70px;
+    }
+
+    @media (max-width: 550px) {
+      main {
+        margin-top: 65px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-    <h1>QaraqalpaqAI</h1>
-    <p>Welcome to the future of AI.</p>
+  <header>
+    <div class="brand">QaraqalpaqAI</div>
+
+    <select id="language">
+      <option value="en">English</option>
+      <option value="uz">O‘zbekcha</option>
+      <option value="qq">Qaraqalpaqsha</option>
+      <option value="ru">Русский</option>
+    </select>
+  </header>
+
+  <main>
+    <div class="tag">✦ A New Digital Experience</div>
+
+    <h1>Welcome to <span>QaraqalpaqAI</span></h1>
+
+    <p class="description" id="description">
+      Discover a new world of artificial intelligence,
+      knowledge and digital possibilities.
+    </p>
+
+    <div class="chat-box">
+      <input id="question" type="text"
+        placeholder="Ask anything...">
+      <button onclick="sendMessage()">Ask</button>
+    </div>
+
+    <p id="response" style="color:#e5bd69;"></p>
+
+    <section class="features">
+      <div class="feature">
+        <h3>🤖 AI Chat</h3>
+        <p>Your intelligent assistant for everyday questions.</p>
+      </div>
+
+      <div class="feature">
+        <h3>🌐 Web Search</h3>
+        <p>Explore information from across the internet.</p>
+      </div>
+
+      <div class="feature">
+        <h3>📰 News</h3>
+        <p>Discover news and updates from the world.</p>
+      </div>
+
+      <div class="feature">
+        <h3>📚 Education</h3>
+        <p>Learn new things and expand your knowledge.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 QaraqalpaqAI · A MuwsaCorp Project
+  </footer>
+
+  <script>
+    function sendMessage() {
+      const question = document.getElementById("question").value.trim();
+      const response = document.getElementById("response");
+
+      if (!question) {
+        response.textContent = "Please enter a question.";
+        return;
+      }
+
+      response.textContent =
+        "AI Chat is coming soon! Your question: " + question;
+    }
+  </script>
 
 </body>
 </html>
